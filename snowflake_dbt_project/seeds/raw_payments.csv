@@ -1,0 +1,7 @@
+payment_id,order_id,payment_method,amount,status
+901,101,credit_card,1300.00,success
+902,102,paypal,800.00,success
+903,103,credit_card,1200.00,refunded
+904,104,debit_card,100.00,pending
+905,105,credit_card,50.00,success
+906,106,paypal,800.00,failed

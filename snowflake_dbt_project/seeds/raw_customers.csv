@@ -1,0 +1,6 @@
+customer_id,full_name,email,country,signup_date
+1,John Doe,john@example.com,USA,2023-01-01
+2,Jane Smith,jane@test.com,UK,2023-01-15
+3,Bob Brown,bob@test.com,USA,2023-02-10
+4,Alice White,alice@example.com,CA,2023-03-05
+5,Charlie Black,charlie@test.com,UK,2023-04-01

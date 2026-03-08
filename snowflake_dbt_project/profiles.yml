@@ -1,0 +1,11 @@
+snowflake_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: SYSADMIN
+      warehouse: DEVELOPER
+      database: RAW
+      schema: bronze
+      threads: 4
+      client_session_keep_alive: False

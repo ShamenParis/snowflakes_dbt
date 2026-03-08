@@ -1,0 +1,39 @@
+name: snowflake_dbt_project
+version: 1.0.0
+config-version: 2
+
+profile: snowflake_dbt_project
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # output path for compiled code
+clean-targets:         # directories to be removed by 'dbt clean'
+  - "target"
+  - "dbt_packages"
+
+# 1. CONFIGURE SEEDS (This fixes "It doesn't use bronze using the seed files")
+seeds:
+  snowflake_dbt_project:
+    +schema: bronze  # This forces seeds into the 'bronze' schema
+
+# 2. CONFIGURE MODELS (This fixes the warning and schema logic)
+models:
+  snowflake_dbt_project:
+    +materialized: view
+    +snowflake_warehouse: DEVELOPER
+
+    # Match the folder name exactly! 
+    # If your folder is 'models/staging', this key MUST be 'staging'
+    staging:  
+      +schema: silver
+      +materialized: view
+
+    # If your folder is 'models/marts', this key MUST be 'marts'
+    marts: 
+      +schema: gold
+      +materialized: table
